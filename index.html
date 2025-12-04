@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US ZIP Map Explorer</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="layout">
+    <section class="controls">
+      <div class="card">
+        <h2>地图视图</h2>
+        <button id="fullscreenBtn" class="full-btn">全屏</button>
+      </div>
+
+      <div class="card">
+        <h2>搜索</h2>
+        <label class="field-label" for="stateSearch">按州名称或简称</label>
+        <div class="control-row">
+          <input id="stateSearch" list="stateOptions" placeholder="例如 California / CA" />
+          <button id="stateSearchBtn">定位</button>
+          <datalist id="stateOptions"></datalist>
+        </div>
+
+        <label class="field-label" for="citySearch">按城市名</label>
+        <div class="control-row">
+          <input id="citySearch" list="cityOptions" placeholder="例如 Los Angeles" />
+          <button id="citySearchBtn">定位</button>
+          <datalist id="cityOptions"></datalist>
+        </div>
+
+        <label class="field-label" for="zipSearch">按邮编</label>
+        <div class="control-row">
+          <input id="zipSearch" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="例如 90210" />
+          <button id="zipSearchBtn">查找</button>
+        </div>
+        <p class="hint">任意字段回车即可搜索；双击州域快速缩放。</p>
+      </div>
+
+      <div class="card legend-card">
+        <h2>图例</h2>
+        <div class="legend-scale" id="legend"></div>
+        <div class="legend-labels" id="legendLabels"></div>
+        <p class="legend-note">颜色基于人口密度（密度越高越深色）。</p>
+      </div>
+
+      <div class="card info-card" id="infoCard">
+        <h2>州信息</h2>
+        <div class="info-grid">
+          <div><p class="label">名称</p><p id="infoName" class="value">选择或搜索一个州</p></div>
+          <div><p class="label">简称</p><p id="infoAbbr" class="value">-</p></div>
+          <div><p class="label">中文名</p><p id="infoNameZh" class="value">-</p></div>
+          <div><p class="label">首府</p><p id="infoCapital" class="value">-</p></div>
+          <div><p class="label">最大城市</p><p id="infoCity" class="value">-</p></div>
+          <div><p class="label">人口</p><p id="infoPopulation" class="value">-</p></div>
+          <div><p class="label">面积 (km²)</p><p id="infoArea" class="value">-</p></div>
+          <div><p class="label">人口密度</p><p id="infoDensity" class="value">-</p></div>
+          <div><p class="label">邮编范围</p><p id="infoZip" class="value">-</p></div>
+        </div>
+        <div class="city-list-block">
+          <p class="label">主要城市（按人口排序，点击定位）</p>
+          <div id="cityList" class="city-list"></div>
+        </div>
+      </div>
+
+      <div class="card warehouse-card">
+        <h2>海外仓标记</h2>
+        <button id="warehouseOpenBtn">添加/管理仓库</button>
+        <p class="hint">支持多个邮编，列表可移除/聚焦。</p>
+        <div id="warehouseList" class="warehouse-list"></div>
+      </div>
+    </section>
+
+    <section class="map-area">
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <div id="warehouseModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>添加海外仓</h3>
+        <button id="warehouseCloseBtn" class="modal-close">×</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label" for="warehouseZip">邮编</label>
+        <input id="warehouseZip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="输入邮编，回车添加" />
+        <label class="field-label" for="warehouseLabel">备注（可选）</label>
+        <input id="warehouseLabel" maxlength="32" placeholder="仓库名称/备注" />
+      </div>
+      <div class="modal-footer">
+        <button id="warehouseAddBtn">添加仓库图标</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
